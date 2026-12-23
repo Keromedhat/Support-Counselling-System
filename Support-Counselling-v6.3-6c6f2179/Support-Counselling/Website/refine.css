@@ -1,0 +1,573 @@
+/* =====================================================================
+   refine.css — طبقة تحسين الشكل فقط، بدون أي تغيير في المنطق أو البيانات.
+   تتضمن: مسافات وأنصاف أقطار موحّدة، ظلال أهدأ، إيقاع طباعي أوضح،
+   حركات بسيطة (تظهر وتختفي باحترام إعداد تقليل الحركة)، وحالات تفاعل
+   واضحة للفأرة والكيبورد. تُحمّل بعد styles.css و polish.css.
+   ===================================================================== */
+
+:root {
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --sh-1: 0 1px 2px #102a4a0a;
+  --sh-2: 0 1px 2px #102a4a0a, 0 10px 24px -14px #102a4a33;
+  --sh-3: 0 2px 4px #102a4a0f, 0 18px 36px -18px #102a4a3d;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --speed: 0.18s;
+  --ring: 0 0 0 3px #153e7024;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: #153e7026;
+}
+
+/* أرقام بعرض ثابت في الجداول والمؤشرات، فتبقى الأعمدة مستقيمة */
+.tbl td,
+.home-metric b,
+.money b,
+.chart-row b,
+.bar-line b,
+.home-metric,
+.kpi b,
+.metric b {
+  font-variant-numeric: tabular-nums;
+}
+
+/* شرائط تمرير رقيقة بدل الافتراضية */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #b9c6d6 transparent;
+}
+
+/* ------------------------------ العناوين ------------------------------ */
+.page-heading,
+header.top {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  padding-block: 12px 10px;
+  margin-bottom: 16px;
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.page-heading h1,
+header.top h1 {
+  font-size: clamp(22px, 2.4vw, 28px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.overline {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 2px;
+}
+
+.page-heading .meta,
+header.top .who {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ------------------------------ البطاقات ------------------------------ */
+.home-metric,
+.chart-panel,
+.counselor-card,
+.sec,
+.card,
+.auth-area,
+.s {
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-2);
+  transition:
+    box-shadow var(--speed) var(--ease),
+    transform var(--speed) var(--ease),
+    border-color var(--speed) var(--ease);
+}
+
+.home-metric,
+.counselor-card,
+.s {
+  border-color: var(--line);
+}
+
+.home-metric:hover,
+.counselor-card:hover,
+.s:hover {
+  box-shadow: var(--sh-3);
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--brand) 35%, var(--line));
+}
+
+.home-metric:active,
+.counselor-card:active {
+  transform: translateY(0);
+}
+
+/* ------------------------- مؤشرات الصفحة الرئيسية ------------------------- */
+.home-metrics {
+  gap: 12px;
+}
+
+.home-metric {
+  padding: 14px 16px;
+  gap: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* خط لوني رفيع أعلى كل مؤشر، بلون البراند وبشفافية خفيفة */
+.home-metric::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand), #6b99cc);
+  opacity: 0.15;
+  transition: opacity var(--speed) var(--ease);
+}
+
+.home-metric:hover::after {
+  opacity: 0.5;
+}
+
+.home-metric .metric-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  margin-bottom: 4px;
+  /* يثبّت أيقونة المؤشر مع بداية النص بدل طرف البطاقة */
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+}
+
+.home-metric .metric-icon .shell-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.home-metric > span:not(.metric-icon) {
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+.home-metric b {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ------------------------------ الأزرار ------------------------------ */
+.btn,
+.outline-btn {
+  border-radius: var(--r-sm);
+  min-height: 40px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    background var(--speed) var(--ease),
+    border-color var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease),
+    transform var(--speed) var(--ease);
+  box-shadow: var(--sh-1);
+}
+
+.btn:hover:not(:disabled),
+.outline-btn:hover:not(:disabled) {
+  box-shadow: var(--sh-2);
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled),
+.outline-btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: var(--sh-1);
+}
+
+.btn:disabled,
+.outline-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn:focus-visible,
+.outline-btn:focus-visible,
+.side-link:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--brand) 45%, transparent);
+  outline-offset: 2px;
+}
+
+/* ------------------------------ الحقول ------------------------------ */
+input,
+select,
+textarea {
+  border-radius: var(--r-sm);
+  transition:
+    border-color var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease),
+    background var(--speed) var(--ease);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: color-mix(in srgb, var(--brand) 55%, var(--line));
+  box-shadow: var(--ring);
+  outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: color-mix(in srgb, var(--muted) 75%, transparent);
+}
+
+/* زر إظهار كلمة السر داخل الحقل، بلا إطار */
+.password-field button {
+  border: 0;
+  background: transparent;
+  color: var(--brand);
+  font-weight: 600;
+  border-radius: 8px;
+  transition: background var(--speed) var(--ease);
+}
+
+.password-field button:hover {
+  background: color-mix(in srgb, var(--brand) 10%, transparent);
+}
+
+/* ------------------------------ القائمة الجانبية ------------------------------ */
+.app-sidebar {
+  box-shadow: -1px 0 0 color-mix(in srgb, var(--line) 60%, transparent);
+}
+
+.side-link {
+  border-radius: var(--r-sm);
+  transition:
+    background var(--speed) var(--ease),
+    color var(--speed) var(--ease),
+    transform var(--speed) var(--ease);
+  position: relative;
+}
+
+.side-link:hover {
+  transform: translateX(-2px);
+}
+
+[dir='ltr'] .side-link:hover {
+  transform: translateX(2px);
+}
+
+.side-link.active {
+  box-shadow: var(--sh-2);
+}
+
+/* شريط صغير يدل على الصفحة الحالية */
+.side-link.active::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 10px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--onbrand);
+  opacity: 0.85;
+}
+
+.side-link .shell-icon {
+  opacity: 0.9;
+  transition: transform var(--speed) var(--ease);
+}
+
+.side-link:hover .shell-icon,
+.side-link.active .shell-icon {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.sidebar-heading,
+.sidebar-user,
+.sidebar-tools {
+  border-color: color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+/* ------------------------------ الجداول ------------------------------ */
+.tbl {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: auto;
+  background: var(--card);
+  box-shadow: var(--sh-1);
+}
+
+.tbl table {
+  font-size: 13.5px;
+}
+
+.tbl th,
+.tbl td {
+  padding: 11px 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  vertical-align: middle;
+}
+
+.tbl th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: color-mix(in srgb, var(--bg) 70%, var(--card));
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.tbl tr:last-child td {
+  border-bottom: 0;
+}
+
+.tbl tbody tr,
+.tbl tr {
+  transition: background var(--speed) var(--ease);
+}
+
+.tbl tr:hover td {
+  background: color-mix(in srgb, var(--brand) 5%, transparent);
+}
+
+/* جدول المستفيدين المخصص، بنفس لغة الجداول */
+.beneficiary-table {
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-1);
+  overflow: hidden;
+}
+
+.beneficiary-table-head {
+  background: color-mix(in srgb, var(--bg) 70%, var(--card));
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.beneficiary-row {
+  transition: background var(--speed) var(--ease);
+}
+
+.beneficiary-row:hover {
+  background: color-mix(in srgb, var(--brand) 5%, transparent);
+}
+
+/* ------------------------------ الشارات ------------------------------ */
+.badge {
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.7;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.75;
+  flex: none;
+}
+
+/* ------------------------------ الرسوم ------------------------------ */
+.chart-panel h3 {
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-row {
+  padding-block: 4px;
+  border-radius: 8px;
+  transition: background var(--speed) var(--ease);
+}
+
+.chart-row:hover {
+  background: color-mix(in srgb, var(--brand) 4%, transparent);
+}
+
+.bar-track {
+  height: 10px;
+  box-shadow: inset 0 1px 2px #102a4a12;
+}
+
+.bar-track i {
+  transition: width 0.5s var(--ease);
+}
+
+.bar-line b {
+  min-width: 62px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------- كروت الجلسات --------------------------- */
+.s {
+  overflow: hidden;
+}
+
+.s .rail {
+  border-inline-end: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+}
+
+.s .rail .t {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* خط جانبي بلون الحالة */
+.s.st-confirmed {
+  border-inline-start: 3px solid color-mix(in srgb, var(--brand) 70%, transparent);
+}
+
+.s.st-attended {
+  border-inline-start: 3px solid var(--ok);
+}
+
+.s.st-no_show {
+  border-inline-start: 3px solid var(--no);
+}
+
+.s.st-held {
+  border-inline-start: 3px solid var(--warn);
+}
+
+.s .money {
+  border-radius: var(--r-sm);
+}
+
+/* ------------------------------ التنبيهات ------------------------------ */
+#toast {
+  border-radius: var(--r-sm);
+  box-shadow: var(--sh-3);
+  font-weight: 600;
+}
+
+#toast.show {
+  animation: toastIn 0.22s var(--ease) both;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* --------------------------- حركة دخول الصفحة --------------------------- */
+@keyframes viewIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.wrap > .page-heading,
+.wrap > .home-metrics,
+.wrap > .home-panels,
+.wrap > .sec,
+.wrap > .chart-panel,
+.wrap > .tbl,
+.wrap > .notice {
+  animation: viewIn 0.26s var(--ease);
+}
+
+.wrap > .home-metrics {
+  animation-delay: 0.03s;
+}
+
+.wrap > .home-panels,
+.wrap > .sec:nth-of-type(2),
+.wrap > .chart-panel:nth-of-type(2) {
+  animation-delay: 0.06s;
+}
+
+/* --------------------------- تقليل الحركة --------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .home-metric:hover,
+  .counselor-card:hover,
+  .s:hover,
+  .side-link:hover,
+  .btn:hover:not(:disabled),
+  .outline-btn:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* ------------------------------ الطباعة ------------------------------ */
+@media print {
+  .page-heading,
+  header.top,
+  .app-sidebar,
+  .sidebar-toggle,
+  .sidebar-reopen {
+    position: static;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .home-metric,
+  .chart-panel,
+  .tbl,
+  .sec {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

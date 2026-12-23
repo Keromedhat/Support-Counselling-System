@@ -1,0 +1,224 @@
+/* هوية المركز. الألوان مأخوذة من الأزرق والأحمر في الشعار. */
+:root {
+  --bg: #eef1f6;
+  --ink: #102b4b;
+  --muted: #53677e;
+  --brand: #193f75;
+  --line: #d4deea;
+  --navy: #0c2342;
+  --accent: #d62332;
+  --surface: #fafbfd;
+  --shadow: 0 8px 26px #153e7010;
+}
+body { background: var(--bg); color: var(--ink); }
+.sitebar { height: 66px; background: var(--surface); }
+body:not(:has(.app-sidebar)) .sitebar { position: relative; }
+.auth-layout {
+  min-height: calc(100dvh - 66px);
+  display: grid;
+  grid-template-columns: minmax(280px, 44%) 1fr;
+  direction: ltr;
+}
+.auth-brand, .auth-area { direction: ltr; }
+:root[dir='rtl'] .auth-brand, :root[dir='rtl'] .auth-area { direction: rtl; }
+.auth-brand {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(25px, 4vw, 70px);
+  color: white;
+  background: linear-gradient(145deg, #215399, #112e54 54%, #0b203b);
+}
+.auth-brand-lockup { display: flex; align-items: center; gap: 12px; align-self: flex-start; }
+.auth-brand-lockup .brand-mark, .sidebar-brand .brand-mark {
+  width: 58px; height: 48px; border-radius: 10px; background-color: #fff;
+}
+.auth-brand-lockup b, .sidebar-brand b { font-size: 19px; line-height: 1.3; }
+.auth-brand-lockup small, .sidebar-brand small, .sidebar-user small {
+  display: block; font-size: 12px; font-weight: 400; opacity: .82;
+}
+.auth-brand-content { margin: auto 0; padding-block: 35px; position: relative; z-index: 1; }
+.auth-logo-art { width: min(100%, 350px); aspect-ratio: 509 / 348; background: var(--logo) center/contain no-repeat; }
+.auth-brand-content h2 { color: white; font-size: clamp(26px, 3vw, 44px); margin: 16px 0 4px; }
+.auth-brand-content p { color: #dbe7f7; max-width: 380px; }
+.auth-orbit {
+  position: absolute; z-index: -1; width: 340px; height: 340px;
+  bottom: -175px; right: -100px; border: 1px solid #ffffff32; border-radius: 50%;
+  box-shadow: 0 0 0 65px #ffffff08, 0 0 0 66px #ffffff22, 0 0 0 130px #ffffff08;
+  animation: orbit-drift 12s ease-in-out infinite alternate;
+}
+@keyframes orbit-drift { to { transform: translate(-12px, -12px); } }
+.auth-area { display: grid; place-items: center; padding: 32px; }
+.auth-area .login {
+  width: min(100%, 475px); max-width: 475px; margin: 0;
+  padding: clamp(24px, 3vw, 40px); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow);
+}
+.auth-area h1 { font-size: clamp(27px, 2.5vw, 36px); margin: 0 0 6px; }
+.auth-area .who { color: var(--muted); margin: 0 0 24px; }
+.password-field { display: flex; position: relative; align-items: center; }
+.password-field input { width: 100%; padding-inline-end: 70px; }
+.password-field button {
+  position: absolute; inset-inline-end: 6px; border: 0; border-radius: 7px;
+  background: #e6edf7; color: var(--brand); padding: 7px 10px; cursor: pointer;
+}
+.auth-area .btn.main { min-height: 46px; width: 100%; }
+@media (min-width: 851px) {
+  body:has(.app-sidebar) .sitebar { display: none; }
+  .app-sidebar { inset-block-start: 0; width: 260px; }
+  body:has(.app-sidebar) .wrap {
+    width: calc(100% - 260px); margin-inline-start: 260px;
+    padding: clamp(22px, 2.8vw, 46px) clamp(18px, 3vw, 52px) 60px;
+    max-width: 1800px;
+  }
+  body.sidebar-hidden:has(.app-sidebar) .wrap { width: 100%; margin: 0 auto; padding-block-start: 64px; }
+  .sidebar-reopen { inset-block-start: 14px; }
+}
+.app-sidebar {
+  background: linear-gradient(175deg, #1b447e, #102c51 55%, #0c2342);
+  color: #fff; border: 0; padding: 18px 13px;
+}
+.sidebar-heading { border-bottom: 1px solid #ffffff26; margin-bottom: 15px; padding: 0 4px 17px; }
+.sidebar-brand { display: flex; align-items: center; gap: 9px; color: #fff; }
+.sidebar-brand .brand-mark { width: 44px; height: 39px; }
+.sidebar-brand b { font-size: 15px; }
+.sidebar-heading .sidebar-toggle { width: 30px; height: 30px; background: #ffffff14; border-color: #ffffff30; color: white; }
+.app-sidebar .side-link { color: #e3ecfa; background: transparent; position: relative; }
+.app-sidebar .side-link:hover, .app-sidebar .side-link.active { background: #ffffff24; color: white; }
+.app-sidebar .side-link.active::before {
+  content: ''; position: absolute; inset-inline-start: 0; inset-block: 12px;
+  width: 3px; border-radius: 4px; background: #f2424f;
+}
+.sidebar-user { border-color: #ffffff26; color: white; padding-top: 16px; }
+.user-avatar { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--brand); font-weight: 700; }
+.sidebar-tools { margin-top: 8px; }
+.sidebar-languages { display: flex; gap: 5px; padding: 9px; }
+.sidebar-languages button { background: transparent; border: 1px solid #ffffff45; color: white; border-radius: 8px; padding: 5px 9px; }
+.page-heading h1, .top h1 { color: var(--ink); letter-spacing: -.025em; }
+.home-metrics { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.home-metrics .home-metric:last-child { grid-column: auto; }
+.home-metric, .chart-panel, .beneficiary-table, .sec, .finance-panel, .finance-overview {
+  background: var(--surface); border-color: var(--line); box-shadow: var(--shadow); border-radius: 16px;
+}
+.home-metric { position: relative; overflow: hidden; min-height: 125px; padding: 15px; transition: transform .18s, border-color .18s; }
+.home-metric::after {
+  content: ''; position: absolute; inset-inline-end: -18px; inset-block-start: -27px;
+  width: 68px; height: 68px; border-radius: 50%; background: #193f750b; pointer-events: none;
+}
+.home-metric:hover { transform: translateY(-2px); }
+.metric-icon { background: #e5edf8; color: var(--brand); }
+.dashboard-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.dashboard-grid > * { grid-column: span 6; margin: 0; min-width: 0; }
+.dashboard-grid > .home-metric { grid-column: span 3; min-height: 170px; }
+.dashboard-grid > .chart-panel { grid-column: span 6; }
+.dashboard-grid > .dashboard-sessions { grid-column: span 12; }
+.dashboard-grid .chart-panel { margin: 0; }
+.beneficiary-table { overflow: hidden; border: 1px solid var(--line); }
+.beneficiary-table-head, .beneficiary-row {
+  display: grid; grid-template-columns: minmax(130px, 2fr) minmax(125px, 1.5fr) .6fr .8fr .8fr;
+  align-items: center; gap: 12px; text-align: start; width: 100%; padding: 15px 20px;
+}
+.beneficiary-table-head { background: #e8eef6; color: var(--muted); font-size: 13px; font-weight: 700; }
+.beneficiary-row { border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.beneficiary-row:hover { background: #eaf1fa; }
+.beneficiary-row .badge { justify-self: start; }
+.account-dialog { width: min(440px, calc(100% - 28px)); border: 1px solid var(--line); border-radius: 18px; padding: 22px; color: var(--ink); background: var(--surface); }
+.account-dialog::backdrop { background: #0c234280; }
+.account-dialog form, .account-dialog label { display: grid; gap: 9px; }
+.account-dialog form { gap: 15px; }
+.permission-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-top: 1px solid var(--line); gap: 12px; }
+@media (max-width: 1250px) { .home-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 850px) {
+  .auth-layout { grid-template-columns: 1fr; }
+  .auth-brand { padding: 18px 22px; }
+  .auth-brand-content { display: none; }
+  .auth-area { padding: 24px 16px; }
+  .home-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-grid > *, .dashboard-grid > .home-metric, .dashboard-grid > .chart-panel { grid-column: span 12; }
+}
+@media (max-width: 600px) {
+  .beneficiary-table-head { display: none; }
+  .beneficiary-row { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .beneficiary-row b { grid-column: span 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* توزيع الرئيسية */
+.home-page .page-heading { margin: 0 0 16px; }
+.home-page .page-heading h1, .home-page .page-heading p { margin: 0; }
+.home-page .page-heading .meta { margin-top: 3px; }
+.home-page .home-metrics {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px; margin: 0 0 14px;
+}
+.home-page .home-metrics .home-metric:last-child { grid-column: auto; }
+.home-page .home-metric {
+  min-height: 0; padding: 13px 16px; gap: 4px; border-radius: 14px;
+  box-shadow: 0 2px 7px #153e7009;
+}
+.home-page .metric-icon { width: 34px; height: 34px; border-radius: 9px; }
+.home-page .metric-icon .shell-icon { width: 19px; height: 19px; }
+.home-page .home-metric b { font-size: clamp(19px, 1.8vw, 25px); }
+.home-panels {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px; align-items: start;
+}
+.home-panels > .chart-panel {
+  margin: 0; min-width: 0; padding: 15px 17px;
+  border-radius: 14px; box-shadow: 0 2px 8px #153e700a;
+}
+.home-panels > .dashboard-sessions, .home-panels > .home-search { grid-column: 1 / -1; }
+.home-panels h2, .home-panels h3 { font-size: 19px; margin: 0 0 8px; line-height: 1.4; }
+.home-panels .section-title { margin-bottom: 5px; }
+.home-panels .meta { margin: 4px 0; }
+.home-panels .enh-metrics { gap: 7px; margin: 9px 0 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-panels .enh-metric { padding: 8px; gap: 3px; border-radius: 9px; }
+.home-panels .enh-metric b { font-size: clamp(14px, 1.3vw, 19px); }
+.home-panels .enh-metric small { font-size: 11px; }
+.home-panels .chart-rows { gap: 7px; }
+.home-panels .chart-legend { margin-bottom: 8px; }
+.home-panels .quick-form { margin: 0; }
+.home-panels .quick-form label { flex: 1; }
+.home-panels .chart-empty { color: var(--muted); margin: 4px 0; }
+
+/* تنسيق التقارير مستقل عن صفحات الحجز والمستفيدين */
+.report-toolbar { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.report-toolbar .report-filters { flex: 1 1 430px; margin: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 10px 12px; gap: 10px; }
+.report-toolbar .export-actions { margin: 0; }
+.report-section { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 15px 17px; margin-bottom: 14px; }
+.report-section-heading { margin-bottom: 10px; }
+.report-section-heading h2, .report-section-heading p { margin: 0; }
+.report-primary, .report-secondary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.report-primary .kpi, .report-secondary .kpi { padding: 10px 13px; background: #f2f6fb; }
+.report-primary .kpi { border-inline-start: 3px solid var(--brand); }
+.report-primary .kpi:nth-child(1) { border-inline-start-color: #278468; }
+.report-primary .kpi:nth-child(2) { border-inline-start-color: #c28a2b; }
+.report-primary .kpi:nth-child(3) { border-inline-start-color: #bc4b50; }
+.report-details { margin-top: 10px; color: var(--muted); }
+.report-details summary { cursor: pointer; font-weight: 600; padding: 5px 0; }
+.report-secondary { margin-top: 8px; }
+.report-section .chart-grid { gap: 10px; }
+.report-section .chart-panel { box-shadow: none; background: #f6f8fc; padding: 12px; }
+.report-page .sec { margin-bottom: 14px; }
+.report-page .sec .f { max-width: 330px; margin: 8px 0 12px; }
+@media (max-width: 1050px) {
+  .home-page .home-metrics, .report-primary, .report-secondary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-page .home-metrics .home-metric:last-child { grid-column: auto; }
+  .home-panels { grid-template-columns: 1fr; }
+  .home-panels .enh-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .home-page .home-metric { padding: 10px; }
+  .home-panels > .chart-panel, .report-section { padding: 11px; }
+  .report-toolbar .report-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+}
+
+/* اسم البراند في الإنجليزية هو نفسه "Support Service"، فلا يتكرر مرتين. */
+html[lang='en'] .sitebrand small,
+html[lang='en'] .auth-brand-lockup small,
+html[lang='en'] .sidebar-brand small { display: none; }

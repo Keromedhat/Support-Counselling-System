@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#153e70" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>خدمة المساندة | لوحة المركز</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./polish.css" />
+    <link rel="stylesheet" href="./refine.css" />
+    <link rel="stylesheet" href="./ui.css" />
+  </head>
+  <body>
+    <header class="sitebar">
+      <div class="sitebar-inner">
+        <a class="sitebrand" href="./index.html" data-shell="home"
+          ><span class="brand-mark" role="img" aria-label="لوجو خدمة المساندة"></span
+          ><span><b>خدمة المساندة</b><small>Support Service</small></span></a
+        >
+        <div class="language-switch" aria-label="Language">
+          <button type="button" data-ui-lang="ar">العربية</button
+          ><button type="button" data-ui-lang="en">English</button>
+        </div>
+      </div>
+    </header>
+    <div id="app"></div>
+    <div id="toast" role="status"></div>
+    <!-- اللغة أولاً، ثم مكتبة Supabase، ثم ملفات التطبيق بالترتيب. -->
+    <script src="./i18n.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="./js/config.js"></script>
+    <script src="./js/core.js"></script>
+    <script src="./js/ui-kit.js"></script>
+    <script src="./js/dashboard.js"></script>
+    <script src="./js/counselors.js"></script>
+    <script src="./js/bookings.js"></script>
+    <script src="./js/finance.js"></script>
+    <script src="./js/reports.js"></script>
+    <script src="./js/actions.js"></script>
+    <script src="./js/counselor-detail.js"></script>
+    <script src="./js/record-archive.js"></script>
+    <script src="./js/beneficiary-counselors.js"></script>
+    <script src="./js/insights.js"></script>
+    <script src="./js/account-ui.js"></script>
+  </body>
+</html>

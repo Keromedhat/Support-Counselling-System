@@ -1,0 +1,248 @@
+{
+  "therapists": [
+    {
+      "id": "0ac4cab3-0b6d-489e-92c8-d31a4987f8fd",
+      "full_name": "ميرال ارنست",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "2ddc5109-a010-4361-b6bd-3b960546f083",
+      "full_name": "رشا ميخائيل",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": true,
+      "is_active": false
+    },
+    {
+      "id": "3246059e-3725-4cd1-b6fb-726160d9e3d2",
+      "full_name": "جون نبيل",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "332b652a-9dbf-483e-84d4-a439d0be4d8e",
+      "full_name": "ابانوب عادل",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "3bcd06d5-4911-4344-8146-d1aad885f97f",
+      "full_name": "مارسيل عجيب",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "4764c17d-4c2e-404b-adf3-332465555b4a",
+      "full_name": "غادة وجيه",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "5dbb1b4e-0a25-4183-bb5c-9992f74607d2",
+      "full_name": "انجيل نجيب",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "5ed8fd54-f65f-44cc-9469-6703f676a04b",
+      "full_name": "باسم ذكي",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": true,
+      "is_active": false
+    },
+    {
+      "id": "601ac744-4bb2-41ba-8528-fbf41f0593d6",
+      "full_name": "ماري ذكي",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "60436b49-b30c-4c60-afcc-9c15a2f57639",
+      "full_name": "مختارة فوزي",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": true,
+      "is_active": false
+    },
+    {
+      "id": "7162d04f-15f8-4bf8-ac3a-0df9af00e69a",
+      "full_name": "نرمين جميل",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "871a3fdf-023d-445f-9ce4-0022ebc3d9d5",
+      "full_name": "جولي",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "998cf167-3059-4eba-998b-45c80452d6aa",
+      "full_name": "د/شهير طلعت",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "ace359ff-d4aa-498b-a453-97f3cdc81a6e",
+      "full_name": "د/مارينا يوحنا",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "b3299f13-3ec0-4a4e-b693-5f75035d8fe5",
+      "full_name": "د/مارينا فيليب",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "b43a0e62-3d44-4f6c-9ba6-8d041d3f1db1",
+      "full_name": "ماجد حليم",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "c1bf6a6d-f69d-40ad-802d-40b2696b5756",
+      "full_name": "فادي خليفة",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "c7132d9f-d711-4d48-9b4c-1d7d53084a5d",
+      "full_name": "هويدا",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "c8657571-f1f5-4469-b000-6875b8e3911f",
+      "full_name": "راعوث",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "cae1a673-b9f2-457e-b379-81d66f74ed9d",
+      "full_name": "الهام فايز",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "d3eae22d-3d1f-4281-aee4-fee9f10dcc3b",
+      "full_name": "ساندي لويس",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "dcb2483d-3f49-40de-a83e-a0feaf7fba1f",
+      "full_name": "ماريز أبو غالي",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "de788f94-86a7-4d39-b77b-c172861d012c",
+      "full_name": "ايهاب وشيرين",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": false,
+      "accepts_couple": true,
+      "is_active": false
+    },
+    {
+      "id": "e8321fbe-96ea-4a42-935d-d7853912bf8c",
+      "full_name": "ميرهان سعد",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "f6e9e12f-e77a-4c78-bbd0-0f28da263a11",
+      "full_name": "ماري نصر",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "fba03a95-6d13-4053-9e1d-d3cb344934b4",
+      "full_name": "كارولين يسري",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    },
+    {
+      "id": "fe40de96-6b3d-4517-b2f9-0c9e5d7e4d91",
+      "full_name": "سامح ساويرس",
+      "description": null,
+      "photo_path": null,
+      "accepts_individual": true,
+      "accepts_couple": false,
+      "is_active": false
+    }
+  ],
+  "prices": []
+}
